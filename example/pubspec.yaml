@@ -19,6 +19,10 @@ dependencies:
   shared_preferences: ^2.5.3
   url_launcher: ^6.3.1
 
+  # 🧭 現在地取得のためのライブラリをここに追加（dev_dependencies から移動）
+  geolocator: ^12.0.0
+  # geolocator: ^13.0.1
+
 dependency_overrides:
   flutter_map:
     path: ../
@@ -33,6 +37,210 @@ flutter:
   uses-material-design: true
 
   assets:
+
+    - assets/map/matsumoto/12/3613/
+    - assets/map/matsumoto/12/3614/
+    - assets/map/matsumoto/12/3615/
+    - assets/map/matsumoto/12/3616/
+    - assets/map/matsumoto/12/3617/
+    - assets/map/matsumoto/12/3618/
+    - assets/map/matsumoto/12/3619/
+    - assets/map/matsumoto/12/3620/
+    - assets/map/matsumoto/12/3621/
+
+    - assets/map/matsumoto/13/7226/
+    - assets/map/matsumoto/13/7227/
+    - assets/map/matsumoto/13/7228/
+    - assets/map/matsumoto/13/7229/
+    - assets/map/matsumoto/13/7230/
+    - assets/map/matsumoto/13/7231/
+    - assets/map/matsumoto/13/7232/
+    - assets/map/matsumoto/13/7233/
+    - assets/map/matsumoto/13/7234/
+    - assets/map/matsumoto/13/7235/
+    - assets/map/matsumoto/13/7236/
+    - assets/map/matsumoto/13/7237/
+    - assets/map/matsumoto/13/7238/
+    - assets/map/matsumoto/13/7239/
+    - assets/map/matsumoto/13/7240/
+    - assets/map/matsumoto/13/7241/
+    - assets/map/matsumoto/13/7242/
+    - assets/map/matsumoto/13/7243/
+
+    - assets/map/matsumoto/14/14452/
+    - assets/map/matsumoto/14/14453/
+    - assets/map/matsumoto/14/14454/
+    - assets/map/matsumoto/14/14455/
+    - assets/map/matsumoto/14/14456/
+    - assets/map/matsumoto/14/14457/
+    - assets/map/matsumoto/14/14458/
+    - assets/map/matsumoto/14/14459/
+    - assets/map/matsumoto/14/14460/
+    - assets/map/matsumoto/14/14461/
+    - assets/map/matsumoto/14/14462/
+    - assets/map/matsumoto/14/14463/
+    - assets/map/matsumoto/14/14464/
+    - assets/map/matsumoto/14/14465/
+    - assets/map/matsumoto/14/14466/
+    - assets/map/matsumoto/14/14467/
+    - assets/map/matsumoto/14/14468/
+    - assets/map/matsumoto/14/14469/
+    - assets/map/matsumoto/14/14470/
+    - assets/map/matsumoto/14/14471/
+    - assets/map/matsumoto/14/14472/
+    - assets/map/matsumoto/14/14473/
+    - assets/map/matsumoto/14/14474/
+    - assets/map/matsumoto/14/14475/
+    - assets/map/matsumoto/14/14476/
+    - assets/map/matsumoto/14/14477/
+    - assets/map/matsumoto/14/14478/
+    - assets/map/matsumoto/14/14479/
+    - assets/map/matsumoto/14/14480/
+    - assets/map/matsumoto/14/14481/
+    - assets/map/matsumoto/14/14482/
+    - assets/map/matsumoto/14/14483/
+    - assets/map/matsumoto/14/14484/
+    - assets/map/matsumoto/14/14485/
+    - assets/map/matsumoto/14/14486/
+    - assets/map/matsumoto/14/14487/
+
+    - assets/map/matsumoto/15/28904/
+    - assets/map/matsumoto/15/28905/
+    - assets/map/matsumoto/15/28906/
+    - assets/map/matsumoto/15/28907/
+    - assets/map/matsumoto/15/28908/
+    - assets/map/matsumoto/15/28909/
+    - assets/map/matsumoto/15/28910/
+    - assets/map/matsumoto/15/28911/
+    - assets/map/matsumoto/15/28912/
+    - assets/map/matsumoto/15/28913/
+    - assets/map/matsumoto/15/28914/
+    - assets/map/matsumoto/15/28915/
+    - assets/map/matsumoto/15/28916/
+    - assets/map/matsumoto/15/28917/
+    - assets/map/matsumoto/15/28918/
+    - assets/map/matsumoto/15/28919/
+    - assets/map/matsumoto/15/28920/
+    - assets/map/matsumoto/15/28921/
+    - assets/map/matsumoto/15/28922/
+    - assets/map/matsumoto/15/28923/
+    - assets/map/matsumoto/15/28924/
+    - assets/map/matsumoto/15/28925/
+    - assets/map/matsumoto/15/28926/
+    - assets/map/matsumoto/15/28927/
+    - assets/map/matsumoto/15/28928/
+    - assets/map/matsumoto/15/28929/
+    - assets/map/matsumoto/15/28930/
+    - assets/map/matsumoto/15/28931/
+    - assets/map/matsumoto/15/28932/
+    - assets/map/matsumoto/15/28933/
+    - assets/map/matsumoto/15/28934/
+    - assets/map/matsumoto/15/28935/
+    - assets/map/matsumoto/15/28936/
+    - assets/map/matsumoto/15/28937/
+    - assets/map/matsumoto/15/28938/
+    - assets/map/matsumoto/15/28939/
+    - assets/map/matsumoto/15/28940/
+    - assets/map/matsumoto/15/28941/
+    - assets/map/matsumoto/15/28942/
+    - assets/map/matsumoto/15/28943/
+    - assets/map/matsumoto/15/28944/
+    - assets/map/matsumoto/15/28945/
+    - assets/map/matsumoto/15/28946/
+    - assets/map/matsumoto/15/28947/
+    - assets/map/matsumoto/15/28948/
+    - assets/map/matsumoto/15/28949/
+    - assets/map/matsumoto/15/28950/
+    - assets/map/matsumoto/15/28951/
+    - assets/map/matsumoto/15/28952/
+    - assets/map/matsumoto/15/28953/
+    - assets/map/matsumoto/15/28954/
+    - assets/map/matsumoto/15/28955/
+    - assets/map/matsumoto/15/28956/
+    - assets/map/matsumoto/15/28957/
+    - assets/map/matsumoto/15/28958/
+    - assets/map/matsumoto/15/28959/
+    - assets/map/matsumoto/15/28960/
+    - assets/map/matsumoto/15/28961/
+    - assets/map/matsumoto/15/28962/
+    - assets/map/matsumoto/15/28963/
+    - assets/map/matsumoto/15/28964/
+    - assets/map/matsumoto/15/28965/
+    - assets/map/matsumoto/15/28966/
+    - assets/map/matsumoto/15/28967/
+    - assets/map/matsumoto/15/28968/
+    - assets/map/matsumoto/15/28969/
+    - assets/map/matsumoto/15/28970/
+    - assets/map/matsumoto/15/28971/
+    - assets/map/matsumoto/15/28972/
+    - assets/map/matsumoto/15/28973/
+    - assets/map/matsumoto/15/28974/
+
+
+
+    - assets/map/japan/6/56/
+    - assets/map/japan/7/112/
+    - assets/map/japan/7/113/
+    - assets/map/japan/8/224/
+    - assets/map/japan/8/225/
+    - assets/map/japan/8/226/
+    - assets/map/japan/8/227/
+    - assets/map/japan/9/448/
+    - assets/map/japan/9/449/
+    - assets/map/japan/9/450/
+    - assets/map/japan/9/451/
+    - assets/map/japan/9/452/
+    - assets/map/japan/9/453/
+    - assets/map/japan/9/454/
+    - assets/map/japan/9/455/
+    - assets/map/japan/10/896/
+    - assets/map/japan/10/897/
+    - assets/map/japan/10/898/
+    - assets/map/japan/10/899/
+    - assets/map/japan/10/900/
+    - assets/map/japan/10/901/
+    - assets/map/japan/10/902/
+    - assets/map/japan/10/903/
+    - assets/map/japan/10/904/
+    - assets/map/japan/10/905/
+    - assets/map/japan/10/906/
+    - assets/map/japan/10/907/
+    - assets/map/japan/10/908/
+    - assets/map/japan/10/909/
+    - assets/map/japan/10/910/
+    - assets/map/japan/10/911/
+    - assets/map/japan/11/1792/
+    - assets/map/japan/11/1793/
+    - assets/map/japan/11/1794/
+    - assets/map/japan/11/1795/
+    - assets/map/japan/11/1796/
+    - assets/map/japan/11/1797/
+    - assets/map/japan/11/1798/
+    - assets/map/japan/11/1799/
+    - assets/map/japan/11/1800/
+    - assets/map/japan/11/1801/
+    - assets/map/japan/11/1802/
+    - assets/map/japan/11/1803/
+    - assets/map/japan/11/1804/
+    - assets/map/japan/11/1805/
+    - assets/map/japan/11/1806/
+    - assets/map/japan/11/1807/
+    - assets/map/japan/11/1808/
+    - assets/map/japan/11/1809/
+    - assets/map/japan/11/1810/
+    - assets/map/japan/11/1811/
+    - assets/map/japan/11/1812/
+    - assets/map/japan/11/1813/
+    - assets/map/japan/11/1814/
+    - assets/map/japan/11/1815/
+    - assets/map/japan/11/1816/
+    - assets/map/japan/11/1817/
+    - assets/map/japan/11/1818/
+    - assets/map/japan/11/1819/
+    - assets/map/japan/11/1820/
+    - assets/map/japan/11/1821/
+    - assets/map/japan/11/1822/
+    - assets/map/japan/11/1823/
     - assets/map/anholt_osmbright/12/2177/
     - assets/map/anholt_osmbright/12/2178/
     - assets/map/anholt_osmbright/12/2179/

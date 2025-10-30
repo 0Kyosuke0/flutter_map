@@ -34,6 +34,9 @@ import 'package:flutter_map_example/pages/tile_loading_error_handle.dart';
 import 'package:flutter_map_example/pages/wms_tile_layer.dart';
 import 'package:flutter_web_plugins/url_strategy.dart';
 
+// ✅ 追加：Geolocatorのインポート
+import 'package:geolocator/geolocator.dart';
+
 void main() {
   usePathUrlStrategy();
   runApp(const MyApp());
@@ -50,7 +53,9 @@ class MyApp extends StatelessWidget {
         useMaterial3: true,
         colorSchemeSeed: const Color(0xFF8dea88),
       ),
-      home: const HomePage(),
+      // ✅ お試しのため、ホーム画面を LocationTestPage に一時変更
+      home: const BundledOfflineMapPage(),
+
       routes: <String, WidgetBuilder>{
         AbortObsoleteRequestsPage.route: (context) =>
             const AbortObsoleteRequestsPage(),
@@ -92,6 +97,68 @@ class MyApp extends StatelessWidget {
         DebouncingTileUpdateTransformerPage.route: (context) =>
             const DebouncingTileUpdateTransformerPage(),
       },
+    );
+  }
+}
+
+// ✅ ここから追加：現在地テストページ
+class LocationTestPage extends StatefulWidget {
+  const LocationTestPage({super.key});
+
+  @override
+  State<LocationTestPage> createState() => _LocationTestPageState();
+}
+
+class _LocationTestPageState extends State<LocationTestPage> {
+  String locationMessage = '現在地を取得中...';
+
+  @override
+  void initState() {
+    super.initState();
+    _getCurrentLocation();
+  }
+
+  Future<void> _getCurrentLocation() async {
+    bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
+    if (!serviceEnabled) {
+      setState(() => locationMessage = '位置情報サービスが無効です');
+      return;
+    }
+
+    LocationPermission permission = await Geolocator.checkPermission();
+    if (permission == LocationPermission.denied) {
+      permission = await Geolocator.requestPermission();
+      if (permission == LocationPermission.denied) {
+        setState(() => locationMessage = '位置情報の権限が拒否されました');
+        return;
+      }
+    }
+
+    if (permission == LocationPermission.deniedForever) {
+      setState(() => locationMessage = '位置情報の権限が永久に拒否されています');
+      return;
+    }
+
+    Position position = await Geolocator.getCurrentPosition(
+      desiredAccuracy: LocationAccuracy.high,
+    );
+
+    setState(() {
+      locationMessage = '緯度: ${position.latitude}\n経度: ${position.longitude}';
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('現在地テスト')),
+      body: Center(
+        child: Text(
+          locationMessage,
+          style: const TextStyle(fontSize: 18),
+          textAlign: TextAlign.center,
+        ),
+      ),
     );
   }
 }

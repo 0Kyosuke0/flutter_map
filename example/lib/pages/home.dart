@@ -34,8 +34,8 @@ class _HomePageState extends State<HomePage> {
         children: [
           FlutterMap(
             options: const MapOptions(
-              initialCenter: LatLng(51.5, -0.09),
-              initialZoom: 5,
+              initialCenter: LatLng(36.238717, 137.969063),
+              initialZoom: 15,
             ),
             children: [
               openStreetMapTileLayer,
