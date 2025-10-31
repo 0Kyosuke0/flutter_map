@@ -1,12 +1,12 @@
+import 'dart:async'; // ← 追加
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_map_example/widgets/drawer/menu_drawer.dart';
-import 'package:geolocator/geolocator.dart'; // ← 現在地取得用を追加
 import 'package:latlong2/latlong.dart';
+import 'package:geolocator/geolocator.dart';
 
 class BundledOfflineMapPage extends StatefulWidget {
   static const String route = '/bundled_offline_map';
-
   const BundledOfflineMapPage({super.key});
 
   @override
@@ -14,51 +14,58 @@ class BundledOfflineMapPage extends StatefulWidget {
 }
 
 class _BundledOfflineMapPageState extends State<BundledOfflineMapPage> {
-  LatLng? _currentPosition; // 現在地を保存
+  LatLng? _currentPosition;
   final MapController _mapController = MapController();
+  StreamSubscription<Position>? _positionStream; // ← 追加（位置情報監視用）
 
   @override
   void initState() {
     super.initState();
-    _getCurrentLocation(); // 起動時に現在地を取得
+    _startLocationStream(); // ← 常時取得を開始
   }
 
-  Future<void> _getCurrentLocation() async {
-    // 位置情報サービスが有効か確認
+  /// 🔁 常時位置情報を監視する関数
+  Future<void> _startLocationStream() async {
     bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
     if (!serviceEnabled) {
-      await Geolocator.openLocationSettings(); // 設定を開く
+      await Geolocator.openLocationSettings();
       return;
     }
 
-    // 権限の確認
     LocationPermission permission = await Geolocator.checkPermission();
     if (permission == LocationPermission.denied) {
       permission = await Geolocator.requestPermission();
-      if (permission == LocationPermission.denied) {
-        return; // 権限がない場合は終了
-      }
+      if (permission == LocationPermission.denied) return;
     }
+    if (permission == LocationPermission.deniedForever) return;
 
-    if (permission == LocationPermission.deniedForever) {
-      return; // 永久拒否の場合も終了
-    }
-
-    // ✅ GPSのみによる高精度取得
-    final position = await Geolocator.getCurrentPosition(
-      desiredAccuracy: LocationAccuracy.bestForNavigation,
+    // ストリームの設定
+    const LocationSettings locationSettings = LocationSettings(
+      accuracy: LocationAccuracy.high,
+      distanceFilter: 5, // 5m動いたら更新（必要に応じて調整）
     );
 
-    // final position = await Geolocator.getCurrentPosition(
-    //   desiredAccuracy: LocationAccuracy.best,
-    // );
+    // すでに購読中なら一度キャンセル
+    await _positionStream?.cancel();
 
-    setState(() {
-      _currentPosition = LatLng(position.latitude, position.longitude);
+    _positionStream =
+        Geolocator.getPositionStream(locationSettings: locationSettings)
+            .listen((Position position) {
+      final newPos = LatLng(position.latitude, position.longitude);
+
+      setState(() {
+        _currentPosition = newPos;
+      });
+
+      // ✅ マップ中心を追従させたい場合のみ（コメント解除）
+      // _mapController.move(newPos, _mapController.camera.zoom);
     });
+  }
 
-    // 地図を現在地に移動
-    _mapController.move(_currentPosition!, 14);
+  @override
+  void dispose() {
+    _positionStream?.cancel(); // ← ストリームを停止してメモリリーク防止
+    super.dispose();
   }
 
   @override
@@ -68,10 +75,10 @@ class _BundledOfflineMapPageState extends State<BundledOfflineMapPage> {
       drawer: const MenuDrawer(BundledOfflineMapPage.route),
       body: FlutterMap(
         mapController: _mapController,
-        options: const MapOptions(
+        options: MapOptions(
           initialCenter: LatLng(36.2387, 137.9688),
           initialZoom: 13,
-          minZoom: 13,
+          minZoom: 12,
           maxZoom: 18,
         ),
         children: [
@@ -80,8 +87,6 @@ class _BundledOfflineMapPageState extends State<BundledOfflineMapPage> {
             maxZoom: 18,
             urlTemplate: 'assets/map/newmatsumoto/{z}/{x}/{y}.png',
           ),
-
-          // 現在地をマーカーで表示
           if (_currentPosition != null)
             MarkerLayer(
               markers: [
@@ -98,12 +103,6 @@ class _BundledOfflineMapPageState extends State<BundledOfflineMapPage> {
               ],
             ),
         ],
-      ),
-
-      // 右下に「現在地取得」ボタンを追加（任意）
-      floatingActionButton: FloatingActionButton(
-        onPressed: _getCurrentLocation,
-        child: const Icon(Icons.gps_fixed),
       ),
     );
   }
