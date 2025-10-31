@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_map_example/widgets/drawer/menu_drawer.dart';
-import 'package:latlong2/latlong.dart';
 import 'package:geolocator/geolocator.dart'; // ← 現在地取得用を追加
+import 'package:latlong2/latlong.dart';
 
 class BundledOfflineMapPage extends StatefulWidget {
   static const String route = '/bundled_offline_map';
@@ -22,40 +22,6 @@ class _BundledOfflineMapPageState extends State<BundledOfflineMapPage> {
     super.initState();
     _getCurrentLocation(); // 起動時に現在地を取得
   }
-
-  // /// 現在地を取得する関数
-  // Future<void> _getCurrentLocation() async {
-  //   // 位置情報の権限を確認・要求
-  //   bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
-  //   if (!serviceEnabled) {
-  //     await Geolocator.openLocationSettings();
-  //     return;
-  //   }
-
-  //   LocationPermission permission = await Geolocator.checkPermission();
-  //   if (permission == LocationPermission.denied) {
-  //     permission = await Geolocator.requestPermission();
-  //     if (permission == LocationPermission.denied) {
-  //       return;
-  //     }
-  //   }
-
-  //   if (permission == LocationPermission.deniedForever) {
-  //     return;
-  //   }
-
-  //   // 現在地を取得
-  //   final position = await Geolocator.getCurrentPosition(
-  //     desiredAccuracy: LocationAccuracy.high,
-  //   );
-
-  //   setState(() {
-  //     _currentPosition = LatLng(position.latitude, position.longitude);
-  //   });
-
-  //   // 地図を現在地に移動
-  //   _mapController.move(_currentPosition!, 14);
-  // }
 
   Future<void> _getCurrentLocation() async {
     // 位置情報サービスが有効か確認
@@ -83,6 +49,10 @@ class _BundledOfflineMapPageState extends State<BundledOfflineMapPage> {
       desiredAccuracy: LocationAccuracy.bestForNavigation,
     );
 
+    // final position = await Geolocator.getCurrentPosition(
+    //   desiredAccuracy: LocationAccuracy.best,
+    // );
+
     setState(() {
       _currentPosition = LatLng(position.latitude, position.longitude);
     });
@@ -98,7 +68,7 @@ class _BundledOfflineMapPageState extends State<BundledOfflineMapPage> {
       drawer: const MenuDrawer(BundledOfflineMapPage.route),
       body: FlutterMap(
         mapController: _mapController,
-        options: MapOptions(
+        options: const MapOptions(
           initialCenter: LatLng(36.2387, 137.9688),
           initialZoom: 13,
           minZoom: 13,

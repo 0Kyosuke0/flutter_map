@@ -38,13 +38,6 @@ flutter:
 
   assets:
 
-    # - assets/map/newmatsumoto/13/
-    # - assets/map/newmatsumoto/14/
-    # - assets/map/newmatsumoto/15/
-    # - assets/map/newmatsumoto/16/
-    # - assets/map/newmatsumoto/17/
-    # - assets/map/newmatsumoto/18/
-
     # x = 13
     - assets/map/newmatsumoto/13/7235/
     - assets/map/newmatsumoto/13/7236/
@@ -112,70 +105,70 @@ flutter:
     - assets/map/newmatsumoto/17/115789/
     - assets/map/newmatsumoto/17/115790/
     - assets/map/newmatsumoto/17/115791/
-    # x = 18
-    - assets/map/newmatsumoto/18/231520/
-    - assets/map/newmatsumoto/18/231521/
-    - assets/map/newmatsumoto/18/231522/
-    - assets/map/newmatsumoto/18/231523/
-    - assets/map/newmatsumoto/18/231524/
-    - assets/map/newmatsumoto/18/231525/
-    - assets/map/newmatsumoto/18/231526/
-    - assets/map/newmatsumoto/18/231527/
-    - assets/map/newmatsumoto/18/231528/
-    - assets/map/newmatsumoto/18/231529/
-    - assets/map/newmatsumoto/18/231530/
-    - assets/map/newmatsumoto/18/231531/
-    - assets/map/newmatsumoto/18/231532/
-    - assets/map/newmatsumoto/18/231533/
-    - assets/map/newmatsumoto/18/231534/
-    - assets/map/newmatsumoto/18/231535/
-    - assets/map/newmatsumoto/18/231536/
-    - assets/map/newmatsumoto/18/231537/
-    - assets/map/newmatsumoto/18/231538/
-    - assets/map/newmatsumoto/18/231539/
-    - assets/map/newmatsumoto/18/231540/
-    - assets/map/newmatsumoto/18/231541/
-    - assets/map/newmatsumoto/18/231542/
-    - assets/map/newmatsumoto/18/231543/
-    - assets/map/newmatsumoto/18/231544/
-    - assets/map/newmatsumoto/18/231545/
-    - assets/map/newmatsumoto/18/231546/
-    - assets/map/newmatsumoto/18/231547/
-    - assets/map/newmatsumoto/18/231548/
-    - assets/map/newmatsumoto/18/231549/
-    - assets/map/newmatsumoto/18/231550/
-    - assets/map/newmatsumoto/18/231551/
-    - assets/map/newmatsumoto/18/231552/
-    - assets/map/newmatsumoto/18/231553/
-    - assets/map/newmatsumoto/18/231554/
-    - assets/map/newmatsumoto/18/231555/
-    - assets/map/newmatsumoto/18/231556/
-    - assets/map/newmatsumoto/18/231557/
-    - assets/map/newmatsumoto/18/231558/
-    - assets/map/newmatsumoto/18/231559/
-    - assets/map/newmatsumoto/18/231560/
-    - assets/map/newmatsumoto/18/231561/
-    - assets/map/newmatsumoto/18/231562/
-    - assets/map/newmatsumoto/18/231563/
-    - assets/map/newmatsumoto/18/231564/
-    - assets/map/newmatsumoto/18/231565/
-    - assets/map/newmatsumoto/18/231566/
-    - assets/map/newmatsumoto/18/231567/
-    - assets/map/newmatsumoto/18/231568/
-    - assets/map/newmatsumoto/18/231569/
-    - assets/map/newmatsumoto/18/231570/
-    - assets/map/newmatsumoto/18/231571/
-    - assets/map/newmatsumoto/18/231572/
-    - assets/map/newmatsumoto/18/231573/
-    - assets/map/newmatsumoto/18/231574/
-    - assets/map/newmatsumoto/18/231575/
-    - assets/map/newmatsumoto/18/231576/
-    - assets/map/newmatsumoto/18/231577/
-    - assets/map/newmatsumoto/18/231578/
-    - assets/map/newmatsumoto/18/231579/
-    - assets/map/newmatsumoto/18/231580/
-    - assets/map/newmatsumoto/18/231581/
-    - assets/map/newmatsumoto/18/231582/
-    - assets/map/newmatsumoto/18/231583/
+    # # x = 18
+    # - assets/map/newmatsumoto/18/231520/
+    # - assets/map/newmatsumoto/18/231521/
+    # - assets/map/newmatsumoto/18/231522/
+    # - assets/map/newmatsumoto/18/231523/
+    # - assets/map/newmatsumoto/18/231524/
+    # - assets/map/newmatsumoto/18/231525/
+    # - assets/map/newmatsumoto/18/231526/
+    # - assets/map/newmatsumoto/18/231527/
+    # - assets/map/newmatsumoto/18/231528/
+    # - assets/map/newmatsumoto/18/231529/
+    # - assets/map/newmatsumoto/18/231530/
+    # - assets/map/newmatsumoto/18/231531/
+    # - assets/map/newmatsumoto/18/231532/
+    # - assets/map/newmatsumoto/18/231533/
+    # - assets/map/newmatsumoto/18/231534/
+    # - assets/map/newmatsumoto/18/231535/
+    # - assets/map/newmatsumoto/18/231536/
+    # - assets/map/newmatsumoto/18/231537/
+    # - assets/map/newmatsumoto/18/231538/
+    # - assets/map/newmatsumoto/18/231539/
+    # - assets/map/newmatsumoto/18/231540/
+    # - assets/map/newmatsumoto/18/231541/
+    # - assets/map/newmatsumoto/18/231542/
+    # - assets/map/newmatsumoto/18/231543/
+    # - assets/map/newmatsumoto/18/231544/
+    # - assets/map/newmatsumoto/18/231545/
+    # - assets/map/newmatsumoto/18/231546/
+    # - assets/map/newmatsumoto/18/231547/
+    # - assets/map/newmatsumoto/18/231548/
+    # - assets/map/newmatsumoto/18/231549/
+    # - assets/map/newmatsumoto/18/231550/
+    # - assets/map/newmatsumoto/18/231551/
+    # - assets/map/newmatsumoto/18/231552/
+    # - assets/map/newmatsumoto/18/231553/
+    # - assets/map/newmatsumoto/18/231554/
+    # - assets/map/newmatsumoto/18/231555/
+    # - assets/map/newmatsumoto/18/231556/
+    # - assets/map/newmatsumoto/18/231557/
+    # - assets/map/newmatsumoto/18/231558/
+    # - assets/map/newmatsumoto/18/231559/
+    # - assets/map/newmatsumoto/18/231560/
+    # - assets/map/newmatsumoto/18/231561/
+    # - assets/map/newmatsumoto/18/231562/
+    # - assets/map/newmatsumoto/18/231563/
+    # - assets/map/newmatsumoto/18/231564/
+    # - assets/map/newmatsumoto/18/231565/
+    # - assets/map/newmatsumoto/18/231566/
+    # - assets/map/newmatsumoto/18/231567/
+    # - assets/map/newmatsumoto/18/231568/
+    # - assets/map/newmatsumoto/18/231569/
+    # - assets/map/newmatsumoto/18/231570/
+    # - assets/map/newmatsumoto/18/231571/
+    # - assets/map/newmatsumoto/18/231572/
+    # - assets/map/newmatsumoto/18/231573/
+    # - assets/map/newmatsumoto/18/231574/
+    # - assets/map/newmatsumoto/18/231575/
+    # - assets/map/newmatsumoto/18/231576/
+    # - assets/map/newmatsumoto/18/231577/
+    # - assets/map/newmatsumoto/18/231578/
+    # - assets/map/newmatsumoto/18/231579/
+    # - assets/map/newmatsumoto/18/231580/
+    # - assets/map/newmatsumoto/18/231581/
+    # - assets/map/newmatsumoto/18/231582/
+    # - assets/map/newmatsumoto/18/231583/
     - assets/mapbox-logo-white.png
     - assets/
