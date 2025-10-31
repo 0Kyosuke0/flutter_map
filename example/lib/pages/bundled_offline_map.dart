@@ -23,30 +23,64 @@ class _BundledOfflineMapPageState extends State<BundledOfflineMapPage> {
     _getCurrentLocation(); // 起動時に現在地を取得
   }
 
-  /// 現在地を取得する関数
+  // /// 現在地を取得する関数
+  // Future<void> _getCurrentLocation() async {
+  //   // 位置情報の権限を確認・要求
+  //   bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
+  //   if (!serviceEnabled) {
+  //     await Geolocator.openLocationSettings();
+  //     return;
+  //   }
+
+  //   LocationPermission permission = await Geolocator.checkPermission();
+  //   if (permission == LocationPermission.denied) {
+  //     permission = await Geolocator.requestPermission();
+  //     if (permission == LocationPermission.denied) {
+  //       return;
+  //     }
+  //   }
+
+  //   if (permission == LocationPermission.deniedForever) {
+  //     return;
+  //   }
+
+  //   // 現在地を取得
+  //   final position = await Geolocator.getCurrentPosition(
+  //     desiredAccuracy: LocationAccuracy.high,
+  //   );
+
+  //   setState(() {
+  //     _currentPosition = LatLng(position.latitude, position.longitude);
+  //   });
+
+  //   // 地図を現在地に移動
+  //   _mapController.move(_currentPosition!, 14);
+  // }
+
   Future<void> _getCurrentLocation() async {
-    // 位置情報の権限を確認・要求
+    // 位置情報サービスが有効か確認
     bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
     if (!serviceEnabled) {
-      await Geolocator.openLocationSettings();
+      await Geolocator.openLocationSettings(); // 設定を開く
       return;
     }
 
+    // 権限の確認
     LocationPermission permission = await Geolocator.checkPermission();
     if (permission == LocationPermission.denied) {
       permission = await Geolocator.requestPermission();
       if (permission == LocationPermission.denied) {
-        return;
+        return; // 権限がない場合は終了
       }
     }
 
     if (permission == LocationPermission.deniedForever) {
-      return;
+      return; // 永久拒否の場合も終了
     }
 
-    // 現在地を取得
+    // ✅ GPSのみによる高精度取得
     final position = await Geolocator.getCurrentPosition(
-      desiredAccuracy: LocationAccuracy.high,
+      desiredAccuracy: LocationAccuracy.bestForNavigation,
     );
 
     setState(() {
@@ -67,14 +101,14 @@ class _BundledOfflineMapPageState extends State<BundledOfflineMapPage> {
         options: MapOptions(
           initialCenter: LatLng(36.2387, 137.9688),
           initialZoom: 13,
-          minZoom: 12,
-          maxZoom: 15,
+          minZoom: 13,
+          maxZoom: 18,
         ),
         children: [
           TileLayer(
             tileProvider: AssetTileProvider(),
-            maxZoom: 15,
-            urlTemplate: 'assets/map/matsumoto/{z}/{x}/{y}.png',
+            maxZoom: 18,
+            urlTemplate: 'assets/map/newmatsumoto/{z}/{x}/{y}.png',
           ),
 
           // 現在地をマーカーで表示
