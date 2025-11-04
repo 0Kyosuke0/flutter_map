@@ -3,9 +3,8 @@ import 'dart:convert'; // JSON読み込み用
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle; // assets読み込み用
 import 'package:flutter_map/flutter_map.dart';
-import 'package:flutter_map_example/widgets/drawer/menu_drawer.dart';
-import 'package:latlong2/latlong.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:latlong2/latlong.dart';
 
 class BundledOfflineMapPage extends StatefulWidget {
   static const String route = '/bundled_offline_map';
@@ -25,8 +24,8 @@ class _BundledOfflineMapPageState extends State<BundledOfflineMapPage> {
   final Distance _distance = const Distance(); // 距離計算用
 
   // 🔧 閾値（ルート逸脱・復帰の境界）
-  final double _offRouteThreshold = 25.0; // 20m以上でルート外
-  final double _rejoinThreshold = 18.0; // 15m以内でルート復帰,
+  final double _offRouteThreshold = 20.0; // 20m以上でルート外
+  final double _rejoinThreshold = 15.0; // 15m以内でルート復帰,
 
   @override
   void initState() {
@@ -75,7 +74,7 @@ class _BundledOfflineMapPageState extends State<BundledOfflineMapPage> {
 
     const LocationSettings locationSettings = LocationSettings(
       accuracy: LocationAccuracy.high,
-      distanceFilter: 1, // 5m更新
+      distanceFilter: 5, // 5m更新
     );
 
     await _positionStream?.cancel();
@@ -159,7 +158,6 @@ class _BundledOfflineMapPageState extends State<BundledOfflineMapPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Bundled Offline Map')),
-      drawer: const MenuDrawer(BundledOfflineMapPage.route),
       body: Stack(
         children: [
           FlutterMap(
