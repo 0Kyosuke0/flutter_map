@@ -37,6 +37,8 @@ flutter:
   uses-material-design: true
 
   assets:
+    # ルート情報格納場所
+    - assets/routes/mountain_route.json
 
     # x = 13
     - assets/map/newmatsumoto/13/7235/

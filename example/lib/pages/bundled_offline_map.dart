@@ -1,5 +1,7 @@
-import 'dart:async'; // ← 追加
+import 'dart:async';
+import 'dart:convert'; // JSON読み込み用
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show rootBundle; // assets読み込み用
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_map_example/widgets/drawer/menu_drawer.dart';
 import 'package:latlong2/latlong.dart';
@@ -16,12 +18,39 @@ class BundledOfflineMapPage extends StatefulWidget {
 class _BundledOfflineMapPageState extends State<BundledOfflineMapPage> {
   LatLng? _currentPosition;
   final MapController _mapController = MapController();
-  StreamSubscription<Position>? _positionStream; // ← 追加（位置情報監視用）
+  StreamSubscription<Position>? _positionStream;
+
+  List<LatLng> _routePoints = []; // ← JSONから読み込むルートデータ
 
   @override
   void initState() {
     super.initState();
-    _startLocationStream(); // ← 常時取得を開始
+    _loadRouteData(); // JSONのルート読み込み
+    _startLocationStream(); // GPSの常時監視
+  }
+
+  /// 📍 JSONファイルからルートデータを読み込む
+  Future<void> _loadRouteData() async {
+    try {
+      final String jsonStr =
+          await rootBundle.loadString('assets/routes/mountain_route.json');
+      final Map<String, dynamic> data =
+          json.decode(jsonStr) as Map<String, dynamic>;
+
+      // List<dynamic> への明示的キャスト
+      final List<dynamic> points = data['points'] as List<dynamic>;
+
+      setState(() {
+        _routePoints = points.map((p) {
+          final List<dynamic> coords = p as List<dynamic>;
+          final double lat = (coords[0] as num).toDouble();
+          final double lng = (coords[1] as num).toDouble();
+          return LatLng(lat, lng);
+        }).toList();
+      });
+    } catch (e) {
+      debugPrint('ルートデータの読み込みに失敗しました: $e');
+    }
   }
 
   /// 🔁 常時位置情報を監視する関数
@@ -39,13 +68,11 @@ class _BundledOfflineMapPageState extends State<BundledOfflineMapPage> {
     }
     if (permission == LocationPermission.deniedForever) return;
 
-    // ストリームの設定
     const LocationSettings locationSettings = LocationSettings(
       accuracy: LocationAccuracy.high,
-      distanceFilter: 5, // 5m動いたら更新（必要に応じて調整）
+      distanceFilter: 5, // 5m動いたら更新
     );
 
-    // すでに購読中なら一度キャンセル
     await _positionStream?.cancel();
 
     _positionStream =
@@ -57,14 +84,14 @@ class _BundledOfflineMapPageState extends State<BundledOfflineMapPage> {
         _currentPosition = newPos;
       });
 
-      // ✅ マップ中心を追従させたい場合のみ（コメント解除）
-      // _mapController.move(newPos, _mapController.camera.zoom);
+      // マップ追従（必要に応じてコメントアウト可能）
+      _mapController.move(newPos, _mapController.camera.zoom);
     });
   }
 
   @override
   void dispose() {
-    _positionStream?.cancel(); // ← ストリームを停止してメモリリーク防止
+    _positionStream?.cancel();
     super.dispose();
   }
 
@@ -82,11 +109,26 @@ class _BundledOfflineMapPageState extends State<BundledOfflineMapPage> {
           maxZoom: 18,
         ),
         children: [
+          /// 🗺️ タイルレイヤー（オフライン地図）
           TileLayer(
             tileProvider: AssetTileProvider(),
             maxZoom: 18,
             urlTemplate: 'assets/map/newmatsumoto/{z}/{x}/{y}.png',
           ),
+
+          /// 🟢 登山ルートを線で表示
+          if (_routePoints.isNotEmpty)
+            PolylineLayer(
+              polylines: [
+                Polyline(
+                  points: _routePoints,
+                  strokeWidth: 4,
+                  color: Colors.red,
+                ),
+              ],
+            ),
+
+          /// 📍 現在地マーカー
           if (_currentPosition != null)
             MarkerLayer(
               markers: [
@@ -103,6 +145,12 @@ class _BundledOfflineMapPageState extends State<BundledOfflineMapPage> {
               ],
             ),
         ],
+      ),
+
+      /// 🎯 現在地ボタン
+      floatingActionButton: FloatingActionButton(
+        onPressed: _startLocationStream,
+        child: const Icon(Icons.gps_fixed),
       ),
     );
   }
